@@ -1,0 +1,6 @@
+John Doe
+Email: john@example.com
+Phone: 555-1234
+Skills: Python, Flask, Data Analysis
+Education: BSc Computer Science
+Projects: Resume Analyzer

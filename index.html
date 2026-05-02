@@ -1,0 +1,391 @@
+<!-- templates/index.html -->
+<!-- ONLY PDF UI VERSION -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Resume Analyzer AND JOB MATCHING SYSTEM USING NLP</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Inter,Segoe UI,Arial,sans-serif;
+}
+
+body{
+min-height:100vh;
+padding:24px;
+color:#f8fafc;
+background:linear-gradient(135deg,#07121f,#0f3854,#0f6b75,#18824e);
+background-size:400% 400%;
+animation:bgmove 14s ease infinite;
+}
+
+@keyframes bgmove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.container{
+max-width:1600px;
+margin:auto;
+background:rgba(15,23,42,0.88);
+backdrop-filter:blur(18px);
+padding:32px;
+border-radius:32px;
+box-shadow:0 30px 80px rgba(0,0,0,0.35);
+}
+
+header{
+display:flex;
+flex-wrap:wrap;
+align-items:flex-start;
+gap:18px;
+justify-content:space-between;
+margin-bottom:28px;
+}
+
+.header-left{
+max-width:780px;
+}
+
+h1{
+font-size:48px;
+font-weight:900;
+line-height:1.03;
+letter-spacing:-0.03em;
+margin-bottom:14px;
+}
+
+.subtitle{
+color:#cbd5e1;
+font-size:18px;
+line-height:1.7;
+max-width:780px;
+}
+
+.error{
+background:#dc2626;
+padding:14px;
+border-radius:16px;
+text-align:center;
+margin-bottom:22px;
+font-weight:700;
+box-shadow:0 12px 35px rgba(220,38,38,0.18);
+}
+
+.upload{
+display:flex;
+justify-content:center;
+gap:16px;
+flex-wrap:wrap;
+padding:26px;
+background:rgba(15,23,42,0.92);
+border:1px solid rgba(148,163,184,0.14);
+border-radius:22px;
+box-shadow:0 20px 60px rgba(15,23,42,0.35);
+margin-bottom:30px;
+}
+
+input,button{
+padding:16px 18px;
+border:none;
+border-radius:14px;
+font-size:16px;
+font-weight:600;
+}
+
+input{
+background:#f8fafc;
+color:#0f172a;
+min-width:300px;
+max-width:520px;
+width:100%;
+box-shadow:inset 0 0 0 1px rgba(15,23,42,0.08);
+}
+
+input::file-selector-button{
+background:transparent;
+border:none;
+color:#0f172a;
+font-weight:700;
+}
+
+button{
+background:linear-gradient(135deg,#2563eb,#06b6d4);
+color:white;
+cursor:pointer;
+transition:transform 0.2s ease, box-shadow 0.2s ease;
+box-shadow:0 16px 35px rgba(6,182,212,0.32);
+}
+
+button:hover{
+transform:translateY(-1px);
+box-shadow:0 18px 42px rgba(6,182,212,0.42);
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:20px;
+margin-bottom:28px;
+}
+
+.card{
+background:rgba(15,23,42,0.95);
+padding:26px 24px;
+border-radius:24px;
+border:1px solid rgba(148,163,184,0.10);
+box-shadow:0 18px 45px rgba(0,0,0,0.22);
+text-align:left;
+}
+
+.card h3{
+font-size:16px;
+font-weight:700;
+color:#94a3b8;
+margin-bottom:12px;
+}
+
+.big{
+font-size:42px;
+font-weight:900;
+color:#a5f3fc;
+}
+
+.mid{
+font-size:24px;
+font-weight:800;
+color:#facc15;
+}
+
+.section{
+font-size:30px;
+font-weight:900;
+color:#bae6fd;
+margin-bottom:16px;
+}
+
+.table-wrap{
+overflow-x:auto;
+margin-top:10px;
+}
+
+table{
+width:100%;
+min-width:1400px;
+border-collapse:collapse;
+background:rgba(15,23,42,0.88);
+box-shadow:0 20px 60px rgba(0,0,0,0.2);
+}
+
+th,td{
+padding:18px 16px;
+text-align:left;
+vertical-align:top;
+}
+
+th{
+background:rgba(15,23,42,0.98);
+color:#cbd5e1;
+font-size:14px;
+letter-spacing:0.02em;
+text-transform:uppercase;
+border-bottom:2px solid rgba(148,163,184,0.12);
+}
+
+td{
+background:rgba(15,23,42,0.85);
+border-bottom:1px solid rgba(148,163,184,0.08);
+color:#e2e8f0;
+}
+
+tr:hover td{
+background:rgba(15,23,42,0.98);
+}
+
+.tag{
+display:inline-flex;
+align-items:center;
+padding:8px 14px;
+margin:4px 4px 4px 0;
+background:rgba(2,132,199,0.16);
+color:#bfdbfe;
+border-radius:999px;
+font-size:13px;
+}
+
+.tag a{
+color:#bfdbfe;
+text-decoration:none;
+}
+
+.rank1{color:#22c55e;font-weight:800;}
+.rank2{color:#facc15;font-weight:800;}
+.rank3{color:#fb923c;font-weight:800;}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+<div class="header-left">
+<h1>AI Resume Analyzer AND JOB MATCHING SYSTEM USING NLP</h1>
+
+<div class="subtitle">
+Resume Scoring • Job Match Prediction • Skill, Education & Link Insights
+</div>
+</div>
+</header>
+
+{% if error %}
+<div class="error">{{ error }}</div>
+{% endif %}
+
+<form action="/analyze" method="POST" enctype="multipart/form-data">
+
+<div class="upload">
+
+<input type="file"
+name="resume"
+accept=".pdf,.docx"
+multiple
+required>
+
+<button type="submit">
+Upload PDF / DOCX & Analyze
+</button>
+
+</div>
+
+</form>
+
+{% if ranked_results %}
+
+<div class="cards">
+
+<div class="card">
+<h3>Total Resumes</h3>
+<div class="big">{{ ranked_results|length }}</div>
+</div>
+
+<div class="card">
+<h3>Top Candidate</h3>
+<div class="mid">{{ ranked_results[0].name }}</div>
+</div>
+
+<div class="card">
+<h3>Highest Score</h3>
+<div class="big">{{ ranked_results[0].final_score }}</div>
+</div>
+
+<div class="card">
+<h3>Top Candidate Projects</h3>
+<div class="mid">{{ ranked_results[0].projects|length }} Projects</div>
+</div>
+
+</div>
+
+<div class="section">
+Ranking Dashboard
+</div>
+
+<div class="table-wrap">
+
+<table>
+
+<tr>
+<th>Rank</th>
+<th>Name</th>
+<th>Email</th>
+<th>Phone</th>
+<th>Score</th>
+<th>Experience</th>
+<th>Predicted Role</th>
+<th>Job Matches</th>
+<th>Projects</th>
+<th>Education</th>
+<th>Certifications</th>
+<th>Links</th>
+</tr>
+
+{% for item in ranked_results %}
+
+<tr>
+
+<td>
+{% if item.rank == 1 %}
+<span class="rank1">#1</span>
+{% elif item.rank == 2 %}
+<span class="rank2">#2</span>
+{% elif item.rank == 3 %}
+<span class="rank3">#3</span>
+{% else %}
+#{{ item.rank }}
+{% endif %}
+</td>
+
+<td>{{ item.name }}</td>
+<td>{{ item.email }}</td>
+<td>{{ item.phone }}</td>
+<td>{{ item.final_score }}/100</td>
+
+<td>{{ item.experience }}</td>
+
+<td>{{ item.predicted_role }}</td>
+
+<td>
+{% if item.jobs %}
+{% for i in item.jobs %}
+<span class="tag">{{ i }}</span>
+{% endfor %}
+{% else %}
+<span class="tag">General Roles</span>
+{% endif %}
+</td>
+
+<td>
+<div class="tag">{{ item.projects|length }} Projects</div>
+{% for i in item.projects %}
+<span class="tag">{{ i }}</span>
+{% endfor %}
+</td>
+
+<td>
+{% for i in item.education %}
+<span class="tag">{{ i }}</span>
+{% endfor %}
+</td>
+
+<td>
+{% for i in item.certifications %}
+<span class="tag">{{ i }}</span>
+{% endfor %}
+</td>
+
+<td>
+{% for i in item.links %}
+<a href="{{ i }}" target="_blank" class="tag">{{ i }}</a>
+{% endfor %}
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+{% endif %}
+
+</div>
+</body>
+</html>
